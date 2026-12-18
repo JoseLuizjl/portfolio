@@ -2,11 +2,12 @@ import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import SiteHeader from './components/SiteHeader'
 import SiteFooter from './components/SiteFooter'
 import useTheme from './hooks/useTheme'
-import HomePage from './pages/HomePage'
+import PageSkeleton from './components/PageSkeleton'
 import { detectPreferredLanguage, getLanguageFromUrl, getTranslations, setLanguageInUrl } from './i18n'
 import { getPageFromHash, getPageLabel, normalizeHashInUrl } from './utils/navigation'
 import './App.css'
 
+const HomePage = lazy(() => import('./pages/HomePage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
@@ -61,7 +62,7 @@ export default function App() {
     <div className="site-shell">
       <SiteHeader activePage={activePage} isDarkTheme={isDark} onToggleTheme={toggleTheme} language={language} onChangeLanguage={handleChangeLanguage} t={t} />
       <main key={activePage} className="page-view" aria-label={getPageLabel(activePage, t)}>
-        <Suspense fallback={<p className="page-loader" role="status">{t.meta.loading}</p>}>
+        <Suspense fallback={<PageSkeleton pageId={activePage} label={t.meta.loading} />}>
           <Page t={t} language={language} />
         </Suspense>
       </main>

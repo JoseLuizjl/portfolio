@@ -79,7 +79,6 @@
 .select-control option { background: var(--bg); color: var(--text-strong); }
 
 .page-view { flex: 1 0 auto; min-width: 0; }
-.page-loader { padding: 64px 0; }
 
 .site-footer {
   border-top: 1px solid var(--border);
