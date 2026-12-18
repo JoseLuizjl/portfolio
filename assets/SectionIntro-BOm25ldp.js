@@ -1,1 +1,0 @@
-import{d as e}from"./index-D5f8GFyq.js";var t=e();function n({title:e,children:n}){return(0,t.jsxs)(`section`,{className:`page-introduction`,children:[(0,t.jsx)(`h1`,{children:e}),(0,t.jsx)(`p`,{children:n})]})}export{n as t};
