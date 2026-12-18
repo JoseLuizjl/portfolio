@@ -1,11 +1,8 @@
-function SectionIntro({ eyebrow, title, children }) {
+export default function SectionIntro({ title, children }) {
   return (
-    <div className="section-intro">
-      <p className="eyebrow">{eyebrow}</p>
+    <section className="page-introduction">
       <h1>{title}</h1>
-      <p className="lead">{children}</p>
-    </div>
+      <p>{children}</p>
+    </section>
   )
 }
-
-export default SectionIntro
